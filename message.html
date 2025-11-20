@@ -2,174 +2,247 @@
 <html>
 <head>
   <title>Will You Be Mine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
     body {
       font-family: Arial, sans-serif;
       text-align: center;
       background-color: #ffe6f2;
-      padding: 50px;
       overflow-x: hidden;
     }
 
-    /* Fade animation for pages */
-    .page {
+    /* ---------- PAGE WRAPPERS ---------- */
+    .desktop-version, .mobile-version {
       display: none;
-      animation: fadeIn 0.7s ease-in-out;
-    }
-    #page1 { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Floating heart animation */
+    /* Show desktop version on screens wider than 768px */
+    @media (min-width: 768px) {
+      .desktop-version { display: block; }
+    }
+
+    /* Show mobile version on screens smaller than 768px */
+    @media (max-width: 767px) {
+      .mobile-version { display: block; }
+    }
+
+    /* ------------------------------------
+       MOBILE VERSION STYLES
+       (Your optimized version)
+    -------------------------------------*/
+
+    .mobile-version body, .mobile-version {
+      padding: 5vw;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .mobile-version h1 {
+      color: #e91e63;
+      font-size: 7vw;
+      margin-bottom: 5vw;
+    }
+
+    .mobile-version p {
+      font-size: 4.5vw;
+      margin-bottom: 6vw;
+    }
+
+    .mobile-version button {
+      margin: 10px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 5vw;
+      cursor: pointer;
+      transition: transform 0.2s;
+      min-width: 40vw;
+    }
+
+    .mobile-version #yes { background-color: #4CAF50; color: white; }
+    .mobile-version #no { background-color: #f44336; color: white; position: relative; }
+
+    .mobile-version input {
+      padding: 12px;
+      font-size: 5vw;
+      width: 80%;
+      border: 2px solid #00acc1;
+      border-radius: 6px;
+    }
+
+    .mobile-version #submit-btn {
+      background-color: #00acc1;
+      color: white;
+      font-size: 5vw;
+    }
+
     .heart {
       position: fixed;
       color: #ff4d88;
-      font-size: 20px;
       animation: floatUp 2s ease-in forwards;
-      opacity: 0.8;
+      pointer-events: none;
+      z-index: 999;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0); opacity: 0.8; }
-      100% { transform: translateY(-100px); opacity: 0; }
+      0% { transform: translateY(0); opacity: 0.9; }
+      100% { transform: translateY(-150px); opacity: 0; }
     }
 
-    h1 { color: #e91e63; }
-    p { font-size: 18px; color: #333; }
-
-    button {
-      margin: 10px;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 6px;
-      font-size: 18px;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    /* Cute bouncing buttons */
-    button:hover {
-      transform: scale(1.1);
-    }
-
-    #yes { background-color: #4CAF50; color: white; }
-    #no { background-color: #f44336; color: white; }
-
-    input {
-      padding: 12px;
-      font-size: 18px;
-      width: 65%;
-      border: 2px solid #00acc1;
-      border-radius: 6px;
-      transition: 0.3s;
-    }
-
-    input:focus {
-      transform: scale(1.05);
-      border-color: #0097a7;
-    }
-
-    #submit-btn {
-      background-color: #00acc1;
-      color: white;
-    }
-
-    #result {
-      margin-top: 20px;
-      font-size: 18px;
-      color: #006064;
-      animation: popIn 0.6s ease-in-out;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.5); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
   </style>
 </head>
 <body>
 
-  <!-- PAGE 1 -->
-  <div id="page1" class="page">
+<!-- ----------------------------------------------------
+     DESKTOP VERSION (Your Original Code)
+----------------------------------------------------- -->
+<div class="desktop-version">
+  <div id="d-page1" class="page">
     <h1>Hey… Can I ask you something?</h1>
     <p>Do you want to be my girlfriend/boyfriend? 😊</p>
 
-    <button id="yes">Yes! ❤️</button>
-    <button id="no">No</button>
+    <button id="d-yes">Yes! ❤️</button>
+    <button id="d-no">No</button>
   </div>
 
-  <!-- PAGE 2 -->
-  <div id="page2" class="page">
+  <div id="d-page2" class="page" style="display:none;">
     <h1>Yay! I'm so happy! ❤️</h1>
-    <p>Now I just need your Instagram so I can say hi properly:</p>
+    <p>Now I just need your Instagram:</p>
 
-    <input type="text" id="ig" placeholder="Your Instagram username">
+    <input type="text" id="d-ig" placeholder="Your Instagram username">
     <br><br>
 
-    <button id="submit-btn">Submit</button>
+    <button id="d-submit-btn">Submit</button>
 
-    <div id="result"></div>
+    <div id="d-result"></div>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------
+     MOBILE VERSION (Optimized)
+----------------------------------------------------- -->
+<div class="mobile-version">
+  <div id="m-page1" class="page">
+    <h1>Hey… Can I ask you something?</h1>
+    <p>Do you want to be my girlfriend/boyfriend? 😊</p>
+
+    <button id="m-yes">Yes! ❤️</button>
+    <button id="m-no">No</button>
   </div>
 
-  <script>
+  <div id="m-page2" class="page" style="display:none;">
+    <h1>Yay! I'm so happy! ❤️</h1>
+    <p>Now I just need your Instagram:</p>
 
-    /* ❤️ Floating heart generator */
-    function spawnHeart() {
+    <input type="text" id="m-ig" placeholder="Your Instagram username">
+    <br><br>
+
+    <button id="m-submit-btn">Submit</button>
+
+    <div id="m-result"></div>
+  </div>
+</div>
+
+<script>
+
+    /* ------------------------------------
+       SHARED HEART SPAWNER
+    -------------------------------------*/
+    function spawnHeart(sizeVW = 4) {
       const heart = document.createElement("div");
       heart.className = "heart";
+
       heart.innerHTML = "❤️";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.top = "80vh";
-      heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+      heart.style.left = Math.random() * 90 + "vw";
+      heart.style.top = "85vh";
+      heart.style.fontSize = (Math.random() * sizeVW + sizeVW) + "vw";
 
       document.body.appendChild(heart);
-
       setTimeout(() => heart.remove(), 2000);
     }
 
-    // Yes button behavior
-    document.getElementById("yes").onclick = function() {
-      document.getElementById("page1").style.display = "none";
-      document.getElementById("page2").style.display = "block";
 
-      // Spawn hearts
-      for (let i = 0; i < 10; i++) {
-        setTimeout(spawnHeart, i * 150);
-      }
-    };
+    /* ------------------------------------
+       DESKTOP VERSION JS
+    -------------------------------------*/
+    if (window.innerWidth >= 768) {
 
-    // No button dodges in panic
-    document.getElementById("no").onmouseover = function() {
-      this.style.position = "absolute";
-      this.style.left = Math.random() * 80 + "vw";
-      this.style.top = Math.random() * 80 + "vh";
-    };
+      document.getElementById("d-yes").onclick = function() {
+        document.getElementById("d-page1").style.display = "none";
+        document.getElementById("d-page2").style.display = "block";
 
-    // Submit Instagram & save to localStorage
-    document.getElementById("submit-btn").onclick = function() {
-      const ig = document.getElementById("ig").value.trim();
+        for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 150);
+      };
 
-      if (!ig) {
-        document.getElementById("result").innerHTML = "Please enter your Instagram 😊";
-        return;
-      }
+      document.getElementById("d-no").onmouseover = function() {
+        this.style.position = "absolute";
+        this.style.left = Math.random() * 80 + "vw";
+        this.style.top = Math.random() * 80 + "vh";
+      };
 
-      let list = JSON.parse(localStorage.getItem("instagramList")) || [];
-      list.push(ig);
-      localStorage.setItem("instagramList", JSON.stringify(list));
+      document.getElementById("d-submit-btn").onclick = function() {
+        const ig = document.getElementById("d-ig").value.trim();
+        if (!ig) {
+          document.getElementById("d-result").innerHTML = "Please enter your Instagram 😊";
+          return;
+        }
 
-      document.getElementById("result").innerHTML =
-        "Got it! I’ll follow you @" + ig + " ❤️";
+        let list = JSON.parse(localStorage.getItem("instagramList")) || [];
+        list.push(ig);
+        localStorage.setItem("instagramList", JSON.stringify(list));
 
-      // Spawn happy hearts
-      for (let i = 0; i < 10; i++) {
-        setTimeout(spawnHeart, i * 120);
-      }
-    };
-  </script>
+        document.getElementById("d-result").innerHTML =
+          "Got it! I’ll follow you @" + ig + " ❤️";
+
+        for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 120);
+      };
+    }
+
+
+    /* ------------------------------------
+       MOBILE VERSION JS
+    -------------------------------------*/
+    if (window.innerWidth < 768) {
+
+      document.getElementById("m-yes").onclick = function() {
+        document.getElementById("m-page1").style.display = "none";
+        document.getElementById("m-page2").style.display = "block";
+
+        for (let i = 0; i < 12; i++) setTimeout(spawnHeart, i * 150);
+      };
+
+      document.getElementById("m-no").onmouseover = function() {
+        const btn = this;
+        const padding = 20;
+
+        const maxX = window.innerWidth - btn.offsetWidth - padding;
+        const maxY = window.innerHeight - btn.offsetHeight - padding;
+
+        btn.style.left = Math.random() * maxX + "px";
+        btn.style.top = Math.random() * maxY + "px";
+        btn.style.position = "absolute";
+      };
+
+      document.getElementById("m-submit-btn").onclick = function() {
+        const ig = document.getElementById("m-ig").value.trim();
+        if (!ig) {
+          document.getElementById("m-result").innerHTML = "Please enter your Instagram 😊";
+          return;
+        }
+
+        let list = JSON.parse(localStorage.getItem("instagramList")) || [];
+        list.push(ig);
+        localStorage.setItem("instagramList", JSON.stringify(list));
+
+        document.getElementById("m-result").innerHTML =
+          "Got it! I’ll follow you @" + ig + " ❤️";
+
+        for (let i = 0; i < 12; i++) setTimeout(spawnHeart, i * 120);
+      };
+    }
+
+</script>
 
 </body>
 </html>
